@@ -1,7 +1,5 @@
 # 日本語 — 道 (Russian Edition)
 
-Live at [japanese-russian.vercel.app](https://japanese-russian.vercel.app)
-
 A lightweight, offline-capable Japanese study PWA for Russian speakers, covering the path from **N5 to N1** across vocabulary, grammar, kanji, reading, and listening. It uses vanilla HTML, CSS, and JavaScript with no build step, plus optional Vercel serverless functions for shared lesson packs and Telegram study updates.
 
 ## How it works
