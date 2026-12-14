@@ -1126,7 +1126,7 @@ const C = window.Core;
 /* Must match the RESULTS_SECRET env var on the server. This lives in client
    source so it only deters casual abuse — the endpoint only messages YOUR
    Telegram, so the worst case of a leak is spam you can stop by rotating it. */
-const RESULTS_SECRET = '';
+const RESULTS_SECRET = localStorage.getItem('results_secret') || '';
 const DIM_META = {
   vocab:{label:'🧠 Словарь',color:'var(--blue)'},
   grammar:{label:'✍ Грамматика',color:'var(--green)'},

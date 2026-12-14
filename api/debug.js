@@ -1,6 +1,5 @@
-// /api/debug.js — quick health check. Reports which env vars are present
-// (booleans only, never the values) and how many Lesson Packs are stored.
-// Visit /api/debug in a browser after deploy to confirm wiring.
+// /api/debug.js — admin-gated health check. Reports which env vars are present
+// (booleans only, never values) and how many lesson packs are stored.
 
 const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -18,7 +17,14 @@ async function redis(cmd) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!expected) {
+    return res.status(500).json({ ok: false, error: 'ADMIN_PASSWORD not configured' });
+  }
+  const provided = req.headers['x-admin-password'] || '';
+  if (provided !== expected) {
+    return res.status(401).json({ ok: false, error: 'Unauthorized' });
+  }
 
   const env = {
     ADMIN_PASSWORD: !!process.env.ADMIN_PASSWORD,
